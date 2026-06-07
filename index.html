@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Listen Later</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="App header">
+        <div>
+          <p class="eyebrow">Local prototype</p>
+          <h1>Listen Later</h1>
+        </div>
+        <div class="stats" aria-live="polite">
+          <span id="newCount">0 new</span>
+          <span id="doneCount">0 done</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="entryForm" class="panel composer">
+          <div class="panel-heading">
+            <h2>เก็บโพสต์ไว้ฟัง</h2>
+            <button type="button" id="sampleBtn" class="ghost-btn">เติมตัวอย่าง</button>
+          </div>
+
+          <label>
+            URL
+            <input id="urlInput" type="url" placeholder="https://facebook.com/..." autocomplete="off" />
+          </label>
+
+          <div class="helper-row">
+            <button type="button" id="fetchBtn" class="secondary-btn">ดึงจากลิงก์</button>
+            <p id="fetchStatus" class="fetch-status" aria-live="polite">วางลิงก์แล้วให้แอปลองเติมหัวข้อ/ข้อความเอง</p>
+          </div>
+
+          <label>
+            หัวข้อ
+            <input id="titleInput" type="text" placeholder="เว้นว่างได้ แอปจะตั้งให้เอง" autocomplete="off" />
+          </label>
+
+          <label>
+            ข้อความที่จะให้อ่าน
+            <textarea id="textInput" rows="8" placeholder="ถ้าดึงจากลิงก์ไม่ได้ ให้วางข้อความโพสต์ตรงนี้"></textarea>
+          </label>
+
+          <div class="form-row">
+            <label>
+              Priority
+              <select id="priorityInput">
+                <option value="normal">Normal</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <button type="submit" class="primary-btn">บันทึกเข้า Queue</button>
+          </div>
+        </form>
+
+        <section class="panel player" aria-label="Audio player">
+          <div class="panel-heading">
+            <h2>Player</h2>
+            <select id="voiceSelect" aria-label="Voice"></select>
+          </div>
+
+          <article id="currentCard" class="current-card empty">
+            <p class="eyebrow">Now playing</p>
+            <h3>ยังไม่มีโพสต์ในคิว</h3>
+            <p>เพิ่มข้อความหรือ URL ที่มีข้อความก่อน แล้วกด Play เพื่อเริ่มฟัง</p>
+          </article>
+
+          <div class="controls">
+            <button type="button" id="playBtn" class="icon-btn" aria-label="Play">▶</button>
+            <button type="button" id="pauseBtn" class="icon-btn" aria-label="Pause">Ⅱ</button>
+            <button type="button" id="stopBtn" class="icon-btn" aria-label="Stop">■</button>
+            <button type="button" id="nextBtn" class="text-btn">Next</button>
+            <button type="button" id="doneBtn" class="text-btn">Done</button>
+          </div>
+
+          <label class="range-label">
+            Speed <span id="rateLabel">1.0x</span>
+            <input id="rateInput" type="range" min="0.6" max="1.6" value="1" step="0.1" />
+          </label>
+
+          <label class="range-label">
+            Warmth <span id="pitchLabel">1.0</span>
+            <input id="pitchInput" type="range" min="0.8" max="1.2" value="1" step="0.05" />
+          </label>
+
+          <label class="toggle-label">
+            <input id="naturalModeInput" type="checkbox" checked />
+            Natural pauses
+          </label>
+        </section>
+      </section>
+
+      <section class="queue-section">
+        <div class="queue-heading">
+          <h2>Queue</h2>
+          <div class="queue-actions">
+            <button type="button" id="showAllBtn" class="ghost-btn active">ทั้งหมด</button>
+            <button type="button" id="showNewBtn" class="ghost-btn">ยังไม่ได้ฟัง</button>
+            <button type="button" id="clearDoneBtn" class="ghost-btn">ลบที่ฟังแล้ว</button>
+          </div>
+        </div>
+        <div id="queueList" class="queue-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <template id="queueItemTemplate">
+      <article class="queue-item">
+        <button type="button" class="queue-main">
+          <span class="queue-title"></span>
+          <span class="queue-meta"></span>
+          <span class="queue-preview"></span>
+        </button>
+        <div class="queue-tools">
+          <button type="button" class="listen-btn">ฟัง</button>
+          <button type="button" class="mark-btn">Done</button>
+          <button type="button" class="delete-btn">ลบ</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Listen Later Capture",
+  "description": "Save visible Facebook post text into a local listen-later queue.",
+  "version": "0.2.0",
+  "action": {
+    "default_title": "Save to Listen Later",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "host_permissions": [
+    "https://*.facebook.com/*",
+    "https://facebook.com/*",
+    "http://127.0.0.1:8788/*",
+    "http://localhost:8788/*"
+  ]
+}

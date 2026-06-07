@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Listen Later Capture</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header>
+        <p class="eyebrow">Listen Later</p>
+        <h1>Save post</h1>
+      </header>
+
+      <p id="status" class="status">เปิด Facebook post แล้วกดปุ่มด้านล่าง</p>
+
+      <button id="captureBtn" class="primary-btn" type="button">ดึงโพสต์หน้านี้</button>
+      <button id="playerBtn" class="secondary-btn" type="button">เปิด Player</button>
+
+      <section id="preview" class="preview" hidden>
+        <h2 id="previewTitle"></h2>
+        <p id="previewText"></p>
+      </section>
+    </main>
+
+    <script src="./popup.js"></script>
+  </body>
+</html>
